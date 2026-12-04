@@ -7,15 +7,15 @@
       const eventName = "arjs-video-loaded";
       const addListener = window.addEventListener;
       let readyEvent = null;
-    
+
       addListener.call(window, eventName, event => {
         readyEvent = event;
       });
-    
+
       window.addEventListener = function (type, listener, options) {
         const event = readyEvent;
         const video = event?.detail?.component;
-    
+
         if (
           this === window &&
           type === eventName &&
@@ -32,12 +32,11 @@
           });
           return;
         }
-    
+
         return addListener.call(this, type, listener, options);
       };
     })();
   </script>
-
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0, user-scalable=no"
@@ -131,7 +130,6 @@
       smoothTolerance="0.01"
       smoothThreshold="10"
     >
-
       <!-- 전체 모델 조작 루트 -->
       <a-entity
         id="scene-root"
@@ -159,7 +157,7 @@
           scale="0.5 0.5 0.5"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: blue;
             depthWrite: false;
           "
@@ -179,7 +177,7 @@
           scale="0.5 0.5 0.5"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: red;
             depthWrite: false;
           "
@@ -199,7 +197,7 @@
           scale="1 0.5 0.5"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: green;
             depthWrite: false;
           "
@@ -376,5 +374,6 @@
   </div>
 
   <script src="./script.js"></script>
+  <script src="../../../assets/ar-page-lifecycle.js"></script>
 </body>
 </html>
