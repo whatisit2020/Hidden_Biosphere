@@ -262,7 +262,7 @@ Global Biodiversity Information Facility (GBIF).
 Hyleoglomeris Verhoeff, 1910.
 https://www.gbif.org/taxon/7PL2P
 */
-          image: "../../../assets/Rock/EncyclopediaPage/HyleoglomerisSpp.png",
+          image: "../../../assets/Rock/EncyclopediaPage/HyleoglomerisSPP.png",
           description: "タマヤスデ属の仲間は、森林の落ち葉の間や朽木の下など、湿った場所に生息するヤスデ類である。\n丸みのある小さな体を持ち、外見はダンゴムシに似ているが、より多くの脚を持つ。\n落ち葉や腐りかけた植物などを食べ、有機物の分解に関わっている。危険を感じると体を球状に丸め、頭部や脚を内側に隠して身を守る。"
         },
       ]
