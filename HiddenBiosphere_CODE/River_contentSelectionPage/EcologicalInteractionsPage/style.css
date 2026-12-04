@@ -1,0 +1,482 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  background: #fff;
+  color: #222;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/*메인 페이지*/
+.ecology-page {
+  width: 100%;
+  min-height: 100dvh;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+/*뒤로가기*/
+.back {
+  display: block;
+  width: clamp(38px, 5vw, 56px);
+  margin-bottom: clamp(28px, 5vw, 44px);
+  text-decoration: none;
+}
+
+.back img {
+  width: 100%;
+  height: auto;
+}
+
+/*상단 설명*/
+.stage-info {
+  width: 100%;
+  padding: clamp(24px, 4vw, 38px);
+  color: #fff;
+  background: #155b43;
+  border-radius: clamp(20px, 5vw, 34px);
+}
+
+.stage-info h1 {
+  margin-bottom: clamp(12px, 2vw, 18px);
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  line-height: 1.4;
+}
+
+.stage-info p {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  line-height: 1.85;
+}
+
+/*생태 관계도*/
+.ecology-diagram {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: 65px 0 180px;
+}
+
+/*하천 배치*/
+.river-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(140px, 14vw, 210px);
+}
+
+/*하단 박스*/
+.organism-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(8px, 2vw, 34px);
+}
+
+/*SVG 카드*/
+.ecology-card {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.river-row .ecology-card {
+  width: min(36%, 460px);
+}
+
+.ecology-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ecology-card:hover {
+  transform: translateY(-3px);
+}
+
+.ecology-card:active {
+  transform: scale(0.98);
+}
+
+.ecology-card:focus-visible {
+  outline: 3px solid #008a43;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/*화살표 레이어*/
+.ecology-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/*화살표 공통*/
+.ecology-path {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ecology-path.environment {
+  stroke: #7c9eaf;
+  stroke-dasharray: 6 6;
+  marker-end: url("#arrow-environment");
+}
+
+.ecology-path.energy {
+  stroke: #d29638;
+  stroke-width: 3.2;
+  marker-end: url("#arrow-energy");
+}
+
+.ecology-path.organic {
+  stroke: #a17eb1;
+  marker-end: url("#arrow-organic");
+}
+
+.ecology-path.nutrients {
+  stroke: #489a72;
+  stroke-dasharray: 5 5;
+  marker-end: url("#arrow-nutrients");
+}
+
+/*화살표 라벨*/
+.ecology-label {
+  display: none;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke fill;
+  stroke: #fff;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ecology-label.environment {
+  fill: #567889;
+}
+
+.ecology-label.energy {
+  fill: #a66c20;
+}
+
+.ecology-label.organic {
+  fill: #805d91;
+}
+
+.ecology-label.nutrients {
+  fill: #347c57;
+}
+
+/*하단 화살표 범례*/
+.arrow-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  width: min(100%, 850px);
+  margin: 0 auto 50px;
+  padding: 30px 38px;
+  border: 1px solid #e5ebe7;
+  border-radius: 18px;
+  background: #fafcfb;
+}
+
+/*범례 항목*/
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  color: #333;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
+}
+
+/*범례 선*/
+.legend-line {
+  position: relative;
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 0;
+  border-top: 3px solid;
+}
+
+/*범례 화살촉*/
+.legend-line::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/*서식 조건*/
+.legend-line.environment {
+  color: #7c9eaf;
+  border-color: #7c9eaf;
+  border-top-style: dashed;
+}
+
+/*먹이 관계*/
+.legend-line.energy {
+  color: #d29638;
+  border-color: #d29638;
+}
+
+/*유기물 공급*/
+.legend-line.organic {
+  color: #a17eb1;
+  border-color: #a17eb1;
+}
+
+/*영양염류*/
+.legend-line.nutrients {
+  color: #489a72;
+  border-color: #489a72;
+  border-top-style: dashed;
+}
+
+/*팝업 활성화*/
+body.modal-open {
+  overflow: hidden;
+}
+
+.ecology-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ecology-modal.is-open {
+  display: flex;
+}
+
+/*팝업 배경*/
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/*팝업 본체*/
+.modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 820px);
+  max-height: calc(100dvh - 40px);
+  padding: clamp(28px, 4vw, 44px);
+  background: #fff;
+  border-radius: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/*닫기 버튼*/
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: #155b43;
+  font-family: inherit;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  opacity: 0.65;
+}
+
+.modal-close:focus-visible {
+  outline: 3px solid #008a43;
+  outline-offset: 3px;
+}
+
+/*팝업 제목*/
+#modal-title {
+  padding-right: 50px;
+  margin-bottom: 26px;
+  color: #155b43;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.5;
+}
+
+/*팝업 설명*/
+#modal-description {
+  color: #333;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.95;
+  white-space: pre-line;
+}
+
+/*iPad 대응*/
+@media (min-width: 701px) and (max-width: 1100px) {
+  .ecology-page {
+    padding: 18px;
+  }
+
+  .ecology-diagram {
+    width: 100%;
+    padding: 65px 0 155px;
+  }
+
+  .river-row {
+    margin-bottom: 145px;
+  }
+
+  .river-row .ecology-card {
+    width: min(43%, 440px);
+  }
+
+  .organism-row {
+    gap: 0;
+  }
+
+  .organism-row .ecology-card {
+    max-width: none;
+  }
+
+  .arrow-legend {
+    width: min(100%, 760px);
+    padding: 26px 28px;
+    gap: 20px 24px;
+  }
+
+  .legend-item {
+    gap: 12px;
+    font-size: 20px;
+  }
+}
+
+/*스마트폰 대응*/
+@media (max-width: 700px) {
+  .ecology-page {
+    padding: 16px;
+  }
+
+  .stage-info {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .stage-info h1 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .stage-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .ecology-diagram {
+    width: min(100%, 440px);
+    padding: 35px 0 100px;
+  }
+
+  .river-row {
+    margin-bottom: 110px;
+  }
+
+  .river-row .ecology-card {
+    width: min(76%, 330px);
+  }
+
+  .organism-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 110px;
+  }
+
+  .organism-row .ecology-card {
+    width: min(76%, 330px);
+  }
+
+  .ecology-label {
+    display: block;
+    font-size: 19px;
+    stroke-width: 4px;
+  }
+
+  .arrow-legend {
+    display: none;
+  }
+
+  .ecology-modal {
+    padding: 12px;
+  }
+
+  .modal-panel {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 28px 22px;
+    border-radius: 18px;
+  }
+
+  #modal-title {
+    font-size: 1.55rem;
+    margin-bottom: 20px;
+  }
+
+  #modal-description {
+    font-size: 1.05rem;
+    line-height: 1.85;
+  }
+}
+
+/*움직임 감소 설정*/
+@media (prefers-reduced-motion: reduce) {
+  .ecology-card {
+    transition: none;
+  }
+}

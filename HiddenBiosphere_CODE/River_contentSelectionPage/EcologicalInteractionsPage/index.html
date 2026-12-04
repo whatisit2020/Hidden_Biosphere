@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>川の生態系のつながり</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <main class="ecology-page">
+
+    <!-- 뒤로가기 -->
+    <a href="../index.html" class="back" aria-label="戻る">
+      <img src="../../assets/green_arrowSymbol.svg" alt="">
+    </a>
+
+    <!-- 상단 설명 -->
+    <section class="stage-info">
+      <h1>川の生態系のつながり</h1>
+      <p>
+        河川では、水の流れや光、川底の石や砂などによって、
+        多様な生息環境が形成されている。
+        その中で生産者、消費者、分解者が関わり合い、
+        食物を通じたエネルギーの移動や、
+        分解による物質の循環が生じている。
+      </p>
+    </section>
+
+    <!-- 생태 관계도 -->
+    <section
+      class="ecology-diagram"
+      aria-label="河川環境と生物の関係図"
+    >
+      <!-- 화살표 -->
+      <svg
+        id="ecology-arrows"
+        class="ecology-arrows"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <marker
+            id="arrow-environment"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill="#7C9EAF"/>
+          </marker>
+
+          <marker
+            id="arrow-energy"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill="#D29638"/>
+          </marker>
+
+          <marker
+            id="arrow-organic"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill="#A17EB1"/>
+          </marker>
+
+          <marker
+            id="arrow-nutrients"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerWidth="7"
+            markerHeight="7"
+            orient="auto"
+            markerUnits="userSpaceOnUse"
+          >
+            <path d="M0 0 L10 5 L0 10 Z" fill="#489A72"/>
+          </marker>
+        </defs>
+
+        <g id="ecology-arrow-paths"></g>
+        <g id="ecology-arrow-labels"></g>
+      </svg>
+
+      <!-- 하천 -->
+      <div class="river-row">
+        <button
+          id="river-card"
+          class="ecology-card"
+          type="button"
+          data-ecology="river"
+          aria-haspopup="dialog"
+          aria-label="河川について見る"
+        >
+          <img
+            src="../../assets/River/EcologicalInteractions/kasenn.svg"
+            alt=""
+          >
+        </button>
+      </div>
+
+      <!-- 생물 그룹 -->
+      <div class="organism-row">
+        <button
+          id="producer-card"
+          class="ecology-card"
+          type="button"
+          data-ecology="producer"
+          aria-haspopup="dialog"
+          aria-label="生産者について見る"
+        >
+          <img
+            src="../../assets/River/EcologicalInteractions/seisannsixya.svg"
+            alt=""
+          >
+        </button>
+
+        <button
+          id="consumer-card"
+          class="ecology-card"
+          type="button"
+          data-ecology="consumer"
+          aria-haspopup="dialog"
+          aria-label="消費者について見る"
+        >
+          <img
+            src="../../assets/River/EcologicalInteractions/sixyouhisixya.svg"
+            alt=""
+          >
+        </button>
+
+        <button
+          id="decomposer-card"
+          class="ecology-card"
+          type="button"
+          data-ecology="decomposer"
+          aria-haspopup="dialog"
+          aria-label="分解者について見る"
+        >
+          <img
+            src="../../assets/River/EcologicalInteractions/bunnkaisixya.svg"
+            alt=""
+          >
+        </button>
+      </div>
+    </section>
+
+    <!-- 화살표 범례 -->
+    <section class="arrow-legend" aria-label="矢印の意味">
+      <div class="legend-item">
+        <span class="legend-line environment"></span>
+        <span>生育・生息条件</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-line energy"></span>
+        <span>食物・エネルギー</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-line organic"></span>
+        <span>有機物の供給</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="legend-line nutrients"></span>
+        <span>栄養塩類の再利用</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 설명 팝업 -->
+  <div
+    id="ecology-modal"
+    class="ecology-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-overlay"></div>
+
+    <div class="modal-panel" tabindex="-1">
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="閉じる"
+      >×</button>
+
+      <h2 id="modal-title"></h2>
+      <p id="modal-description"></p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
