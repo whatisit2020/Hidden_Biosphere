@@ -3,20 +3,21 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <script>
+    <script>
+    /*AR 추적 시작 신호 보완*/
     (() => {
       const eventName = "arjs-video-loaded";
       const addListener = window.addEventListener;
       let readyEvent = null;
-    
+
       addListener.call(window, eventName, event => {
         readyEvent = event;
       });
-    
+
       window.addEventListener = function (type, listener, options) {
         const event = readyEvent;
         const video = event?.detail?.component;
-    
+
         if (
           this === window &&
           type === eventName &&
@@ -33,7 +34,7 @@
           });
           return;
         }
-    
+
         return addListener.call(this, type, listener, options);
       };
     })();
@@ -152,7 +153,7 @@
           scale="1.6 1.1 1.8"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: green;
             depthWrite: false;
           "
@@ -165,7 +166,7 @@
           scale="1 0.2 1"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: purple;
             depthWrite: false;
           "
@@ -184,7 +185,7 @@
           scale="0.5 0.5 0.5"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: red;
             depthWrite: false;
           "
@@ -203,7 +204,7 @@
           scale="0.3 0.3 0.3"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: blue;
             depthWrite: false;
           "
@@ -302,7 +303,7 @@
           </h2>
         </div>
 
-        <!-- 기존 도감 장식: 추후 Rock용 이미지로 변경 가능 -->
+        <!-- 기존 도감 장식 -->
         <div
           class="encyclopedia-symbol snail"
           aria-hidden="true"
@@ -389,5 +390,6 @@
   </div>
 
   <script src="./script.js"></script>
+  <script src="../../../assets/ar-page-lifecycle.js"></script>
 </body>
 </html>
