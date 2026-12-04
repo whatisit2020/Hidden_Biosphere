@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8"> 
+  <meta charset="UTF-8">
   <script>
-  (() => {
-    const eventName = "arjs-video-loaded";
-    const addListener = window.addEventListener;
-    let readyEvent = null;
-  
-    addListener.call(window, eventName, event => {
-      readyEvent = event;
-    });
-  
-    window.addEventListener = function (type, listener, options) {
-      const event = readyEvent;
-      const video = event?.detail?.component;
-  
-      if (
-        this === window &&
-        type === eventName &&
-        typeof listener === "function" &&
-        video?.id === "arjs-video" &&
-        video.isConnected &&
-        video.srcObject &&
-        !options?.signal?.aborted
-      ) {
-        queueMicrotask(() => {
-          if (video.isConnected && !options?.signal?.aborted) {
-            listener.call(window, event);
-          }
-        });
-        return;
-      }
-  
-      return addListener.call(this, type, listener, options);
-    };
-  })();
+    /*AR 추적 시작 신호 보완*/
+    (() => {
+      const eventName = "arjs-video-loaded";
+      const addListener = window.addEventListener;
+      let readyEvent = null;
+
+      addListener.call(window, eventName, event => {
+        readyEvent = event;
+      });
+
+      window.addEventListener = function (type, listener, options) {
+        const event = readyEvent;
+        const video = event?.detail?.component;
+
+        if (
+          this === window &&
+          type === eventName &&
+          typeof listener === "function" &&
+          video?.id === "arjs-video" &&
+          video.isConnected &&
+          video.srcObject &&
+          !options?.signal?.aborted
+        ) {
+          queueMicrotask(() => {
+            if (video.isConnected && !options?.signal?.aborted) {
+              listener.call(window, event);
+            }
+          });
+          return;
+        }
+
+        return addListener.call(this, type, listener, options);
+      };
+    })();
   </script>
   <meta
     name="viewport"
@@ -156,7 +157,7 @@
           scale="1 1 1"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: blue;
             depthWrite: false;
           "
@@ -176,7 +177,7 @@
           scale="2 1 1.5"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: red;
             depthWrite: false;
           "
@@ -196,7 +197,7 @@
           scale="1 1 1"
           material="
             transparent: true;
-            opacity: 0.4;
+            opacity: 0;
             color: green;
             depthWrite: false;
           "
@@ -365,5 +366,6 @@
   </div>
 
   <script src="./script.js"></script>
+  <script src="../../../assets/ar-page-lifecycle.js"></script>
 </body>
 </html>
