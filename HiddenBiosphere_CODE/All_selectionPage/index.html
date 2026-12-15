@@ -22,6 +22,22 @@
       <div class="doc_list">
         <button
           type="button"
+          class="doc_list_link guide-trigger"
+          id="openGuide"
+          aria-label="使い方を開く"
+          aria-haspopup="dialog"
+          aria-controls="guide-modal"
+        >
+          <svg class="guide-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1-1.8 1.4-1.8 2.8"></path>
+            <circle cx="12" cy="17.5" r="0.5" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <p>使い方</p>
+        </button>
+
+        <button
+          type="button"
           class="doc_list_link"
           id="openReferences"
           aria-label="参考文献・出典を開く"
@@ -68,6 +84,301 @@
     </a>
   </main>
 
+  <!-- 사용법 모달 -->
+  <div
+    id="guide-modal"
+    class="references-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-title"
+    aria-hidden="true"
+  >
+    <div class="references-overlay" id="guideOverlay"></div>
+
+    <div class="references-panel guide-panel" tabindex="-1">
+      <div class="references-header">
+        <h2 id="guide-title">使い方</h2>
+        <button
+          type="button"
+          class="references-close"
+          id="closeGuide"
+          aria-label="閉じる"
+        >×</button>
+      </div>
+
+      <div class="guide-list">
+
+        <!-- AR 사용법 -->
+        <details class="guide-section">
+          <summary class="guide-section-toggle">
+            <span class="guide-section-heading">
+              <span class="guide-section-icon" aria-hidden="true"></span>
+              <span>「AR探索」使い方</span>
+            </span>
+            <svg class="guide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+
+          <div class="guide-section-content">
+
+            <!-- STEP 01 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step01.svg"
+                  alt="AR探索ボタンの操作画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 01</span>
+                <h3>AR探索を始める</h3>
+                <p>「AR探索」ボタンをタップしてください。</p>
+              </div>
+            </article>
+
+            <!-- STEP 02 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step02.png"
+                  alt="カメラの使用許可画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 02</span>
+                <h3>カメラの使用を許可する</h3>
+                <p>カメラへのアクセスを求める画面が表示されたら、「許可」をタップしてください。</p>
+              </div>
+            </article>
+
+            <!-- STEP 03 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step03.png"
+                  alt="環境のイラストカードをカメラで読み取る画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 03</span>
+                <h3>カードを読み取る</h3>
+                <p>観察したい環境のイラストカードを用意し、カード全体がカメラに映るようにしてください。</p>
+              </div>
+            </article>
+
+            <!-- STEP 04 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step04.png"
+                  alt="AR画面で3Dモデルを観察する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 04</span>
+                <h3>3Dモデルを観察する</h3>
+
+                <p>環境カード全体がカメラの画面内に映っていれば、ARを楽しむことができます。</p>
+
+                <p>カードを中心にカメラを動かすことで、3Dモデルをさまざまな角度から観察できます。</p>
+
+                <p>また、気になる生物の3Dモデルをタップすると、その生物の簡単な説明と図鑑アイコンが表示されます。</p>
+
+                <p class="guide-note">
+                  <strong>※ 注意</strong>
+                  カメラを近づけすぎたり、遠ざけすぎたりしてカードが画面から外れると、認識できなくなる場合があります。
+                </p>
+              </div>
+            </article>
+
+            <!-- STEP 05 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step05.png"
+                  alt="図鑑アイコンから生物図鑑を開く画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 05</span>
+                <h3>生物図鑑を開く</h3>
+                <p>生物の3Dモデルをタップすると、図鑑アイコンが表示されます。そのアイコンをタップすると、さまざまな生物のイラストレーションを見ることができます。</p>
+              </div>
+            </article>
+
+            <!-- STEP 06 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/AR/step06.png"
+                  alt="図鑑で生物の詳しい解説を確認する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 06</span>
+                <h3>詳しい解説を確認する</h3>
+                <p>図鑑の中から気になる生物のイラストレーションをタップすると、その生物の詳しい解説が表示されます。</p>
+              </div>
+            </article>
+
+            <p class="guide-tip">
+              カードが認識されにくい場合は、明るい場所でカード全体をカメラに映してください。
+            </p>
+
+          </div>
+        </details>
+
+        <!-- 바위의 풍화 과정 사용법 -->
+        <details class="guide-section">
+          <summary class="guide-section-toggle">
+            <span class="guide-section-heading">
+              <span class="guide-section-icon" aria-hidden="true"></span>
+              <span>「岩の風化」使い方</span>
+            </span>
+            <svg class="guide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+
+          <div class="guide-section-content">
+
+            <!-- STEP 01 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/Rock/step01.svg"
+                  alt="岩の風化過程ボタンの操作画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 01</span>
+                <h3>風化過程を開く</h3>
+                <p>「岩の風化過程」ボタンをタップしてください。</p>
+              </div>
+            </article>
+
+            <!-- STEP 02 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/Rock/step02.png"
+                  alt="風化の種類を選択する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 02</span>
+                <h3>風化の種類を選択する</h3>
+                <p>見たい風化過程をタップすると、スライドと解説が表示されます。</p>
+              </div>
+            </article>
+
+            <!-- STEP 03 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/Rock/step03.png"
+                  alt="風化の進行を確認する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 03</span>
+                <h3>風化の進行を確認する</h3>
+                <p>「次へ」ボタンをタップすると、風化が進んでいく様子を順番に確認できます。</p>
+              </div>
+            </article>
+          </div>
+        </details>
+        <!-- 생물 간의 관계 사용법 -->
+        <details class="guide-section">
+          <summary class="guide-section-toggle">
+            <span class="guide-section-heading">
+              <span class="guide-section-icon" aria-hidden="true"></span>
+              <span>「生物間の関係」使い方</span>
+            </span>
+            <svg class="guide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+
+          <div class="guide-section-content">
+
+            <!-- STEP 01 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/EcologicalInteraction/step01.svg"
+                  alt="生物同士の関係ボタンの操作画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 01</span>
+                <h3>生物同士の関係を開く</h3>
+                <p>「生物同士の関係」ボタンをタップしてください。</p>
+              </div>
+            </article>
+
+            <!-- STEP 02 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/EcologicalInteraction/step02.png"
+                  alt="生物同士の関係図を確認する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 02</span>
+                <h3>関係図を確認する</h3>
+                <p>生物同士のつながりや、周囲の環境との関係を図で確認できます。</p>
+              </div>
+            </article>
+
+            <!-- STEP 03 -->
+            <article class="guide-step">
+              <div class="guide-shot">
+                <img
+                  class="guide-image"
+                  src="../assets/Guide/EcologicalInteraction/step03.png"
+                  alt="イラストレーションをタップして説明を確認する画面"
+                >
+                <span class="guide-placeholder">操作画面</span>
+              </div>
+              <div class="guide-step-text">
+                <span class="guide-number">STEP 03</span>
+                <h3>詳しい説明を見る</h3>
+                <p>気になるイラストレーションをタップすると、詳しい説明が表示されます。</p>
+              </div>
+            </article>
+
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+
   <!-- 참고문헌 팝업 -->
   <div
     id="references-modal"
@@ -98,5 +409,6 @@
   </div>
 
   <script src="./script.js"></script>
+  <script src="./howto.js"></script>
 </body>
 </html>
