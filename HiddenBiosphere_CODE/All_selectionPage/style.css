@@ -1,5 +1,3 @@
-
-/* smartphone */
 * {
   margin: 0;
   padding: 0;
@@ -91,6 +89,7 @@ button {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  position: relative;
   transform: translateY(40px);
 }
 
@@ -251,9 +250,184 @@ body.references-open {
 
 .doc_list_link:focus-visible,
 .references-close:focus-visible,
-.reference-url:focus-visible {
+.reference-url:focus-visible,
+.guide-section-toggle:focus-visible {
   outline: 3px solid #008a43;
   outline-offset: 3px;
+}
+
+/* 사용법 버튼 */
+.guide-trigger {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  white-space: nowrap;
+}
+
+.guide-trigger-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* 사용법 화면 */
+.guide-panel {
+  width: min(100%, 780px);
+}
+
+.guide-list {
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 사용법 아코디언 */
+.guide-section {
+  margin-bottom: 12px;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.guide-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  color: #155b43;
+  background: #f3f8f4;
+  list-style: none;
+}
+
+.guide-section-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.guide-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.guide-section-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.guide-section-icon::before {
+  content: "+";
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.guide-section[open] .guide-section-icon::before {
+  content: "−";
+}
+
+.guide-chevron {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.guide-section[open] .guide-chevron {
+  transform: rotate(180deg);
+}
+
+.guide-section-content {
+  padding: 4px 20px 20px;
+}
+
+/* 사용법 단계 */
+.guide-step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5eae6;
+}
+
+.guide-shot {
+  width: 220px;
+  min-height: 165px;
+  height: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf2ee;
+}
+
+.guide-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.guide-placeholder {
+  position: absolute;
+  color: #72847a;
+  font-size: 0.9rem;
+}
+
+.guide-shot.is-ready .guide-image {
+  opacity: 1;
+}
+
+.guide-shot.is-ready .guide-placeholder {
+  display: none;
+}
+
+.guide-step-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.guide-number {
+  display: block;
+  margin-bottom: 8px;
+  color: #008a43;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.guide-step-text h3 {
+  color: #263b30;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.guide-step-text p {
+  margin-top: 8px;
+  color: #52665a;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.guide-tip {
+  padding: 20px 0 4px;
+  color: #52665a;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 
 /* 스마트폰 */
@@ -273,10 +447,39 @@ body.references-open {
   .reference-item {
     padding: 16px 0;
   }
+
+  .guide-list {
+    padding: 18px;
+  }
+
+  .guide-section-toggle {
+    padding: 16px;
+  }
+
+  .guide-section-content {
+    padding: 4px 16px 16px;
+  }
+
+  .guide-step {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 18px 0;
+  }
+
+  .guide-shot {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
 }
 
 /* iPad */
 @media (min-width: 768px) {
+  .guide-trigger {
+    bottom: calc(100% - 5px);
+  }
+
   .content {
     padding-top: clamp(60px, 8vh, 110px);
     padding-bottom: 80px;
@@ -309,6 +512,11 @@ body.references-open {
   }
 
   .doc_list_icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .guide-trigger-icon {
     width: 28px;
     height: 28px;
   }
