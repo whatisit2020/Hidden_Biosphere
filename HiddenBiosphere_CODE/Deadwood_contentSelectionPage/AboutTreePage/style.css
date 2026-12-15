@@ -3,24 +3,30 @@
   padding:0;
   box-sizing:border-box;
 }
+
 html,
 body{
-  font-family: "Noto Sans JP", sans-serif;
+  font-family:"Noto Sans JP", sans-serif;
 }
+
 img{
   display:block;
   max-width:100%;
 }
+
 body{
   background:#fff;
 }
+
 main{
   width:100%;
   padding:clamp(20px, 5vw, 32px);
 }
+
 section{
   margin-bottom:clamp(40px, 8vw, 64px);
 }
+
 section h2{
   color:#008a43;
   font-size:clamp(1.8rem, 4vw, 2.4rem);
@@ -28,13 +34,55 @@ section h2{
   margin-bottom:24px;
   border-bottom:2px solid #008a43;
 }
+
 section img{
   width:100%;
   height:auto;
 }
+
 .back{
-  display: block;
-  width: clamp(30px, 5vw, 50px);
-  text-decoration: none;
-  padding-bottom: clamp(10px,8%,30px);
+  display:block;
+  width:clamp(30px, 5vw, 50px);
+  text-decoration:none;
+  padding-bottom:clamp(10px, 8%, 30px);
+}
+
+/*説明一覧*/
+.description-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:24px;
+}
+
+/*説明ボックス*/
+.description-item{
+  background:#f3f7f4;
+  border-left:3px solid #008a43;
+  padding:16px;
+  border-radius:4px;
+}
+
+/*説明見出し*/
+.description-item h3{
+  color:#008a43;
+  font-size:clamp(18px, 2.5vw, 22px);
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+/*読み仮名*/
+.description-item h3 span{
+  color:#555;
+  font-size:clamp(11px, 1.5vw, 13px);
+  font-weight:500;
+  margin-left:6px;
+}
+
+/*説明本文*/
+.description-item p{
+  color:#222;
+  font-size:clamp(14px, 2vw, 18px);
+  font-weight:400;
+  line-height:1.8;
 }
